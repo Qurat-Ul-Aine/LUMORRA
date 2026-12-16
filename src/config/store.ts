@@ -1,0 +1,48 @@
+export const STORE_CONFIG = {
+  brandName: 'LUMORA',
+  brandSpaced: 'L U M O R A',
+  tagline: 'Live Beautifully. Shop Effortlessly.',
+  subTagline: 'Curated styles, quality you love, delivered to your door.',
+  currencySymbol: '$',
+  currencyCode: 'USD' as const,
+  defaultCountry: 'United States',
+  freeShippingThreshold: 50,
+  standardShippingFee: 8,
+  expressShippingFee: 18,
+  giftWrapFee: 4,
+  taxRate: 0.08,
+  supportEmail: 'care@lumora.store',
+  supportPhone: '+1 (800) 555-0192',
+  hqAddress: '42 Crosby Street, SoHo, New York · 24 Redchurch St, London',
+  contact: {
+    email: 'care@lumora.store',
+    phone: '+1 (800) 555-0192',
+    hours: 'Mon–Sat · 8:00 AM – 8:00 PM EST',
+    replySla: 'We usually reply within 2 hours',
+    hqAddress: '42 Crosby Street, SoHo, New York · 24 Redchurch St, London',
+  },
+  socialLinks: {
+    instagram: 'https://instagram.com',
+    pinterest: 'https://pinterest.com',
+    tiktok: 'https://tiktok.com',
+  },
+  loyalty: {
+    pointsPerDollar: 2,
+    reviewBonus: 50,
+    signupBonus: 100,
+    redeemUnitPoints: 200,
+    redeemUnitCredit: 10,
+    tiers: [
+      { id: 'bronze' as const, name: 'Bronze', minPoints: 0, perk: 'Earn 2 pts per $1 + birthday gift' },
+      { id: 'silver' as const, name: 'Silver', minPoints: 500, perk: 'Priority restock access + free gift wrap' },
+      { id: 'gold' as const, name: 'Gold', minPoints: 1500, perk: 'Free Express air shipping on all orders' },
+    ],
+  },
+  referral: {
+    giveAmount: 10,
+    getAmount: 10,
+    welcomeCouponCode: 'WELCOME10',
+  },
+  // Rolling 4-day sale window from build/load or fixed future target
+  saleDurationMs: 3 * 24 * 60 * 60 * 1000 + 14 * 60 * 60 * 1000 + 42 * 60 * 1000,
+} as const;

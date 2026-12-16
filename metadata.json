@@ -1,0 +1,6 @@
+{
+  "name": "Lumora",
+  "description": "Curated fashion, home & living, beauty, and accessories crafted for effortless everyday elegance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

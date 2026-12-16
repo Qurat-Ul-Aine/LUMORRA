@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+@config "../tailwind.config.ts";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Brand & Surfaces */
+  --color-forest: var(--token-forest);
+  --color-forest-hover: var(--token-forest-hover);
+  --color-forest-active: var(--token-forest-active);
+  --color-forest-soft: var(--token-forest-soft);
+  --color-sage: var(--token-sage);
+  --color-sage-soft: var(--token-sage-soft);
+  --color-blush: var(--token-blush);
+  --color-blush-hover: var(--token-blush-hover);
+  --color-blush-soft: var(--token-blush-soft);
+  --color-cream: var(--token-cream);
+  --color-surface: var(--token-white);
+  --color-surface-subtle: var(--token-surface-subtle);
+  --color-surface-tint: var(--token-surface-tint);
+  --color-ink: var(--token-ink);
+  --color-muted-text: var(--token-muted);
+  --color-line: var(--token-line);
+
+  /* Status */
+  --color-success: var(--token-success);
+  --color-success-soft: var(--token-success-soft);
+  --color-success-border: var(--token-success-border);
+  --color-warning: var(--token-warning);
+  --color-warning-soft: var(--token-warning-soft);
+  --color-warning-border: var(--token-warning-border);
+  --color-error: var(--token-error);
+  --color-error-soft: var(--token-error-soft);
+  --color-error-border: var(--token-error-border);
+
+  /* Semantic Aliases */
+  --color-background: var(--token-cream);
+  --color-foreground: var(--token-ink);
+  --color-card: var(--token-white);
+  --color-card-foreground: var(--token-ink);
+  --color-popover: var(--token-white);
+  --color-popover-foreground: var(--token-ink);
+  --color-primary: var(--token-forest);
+  --color-primary-foreground: var(--token-on-forest);
+  --color-secondary: var(--token-surface-subtle);
+  --color-secondary-foreground: var(--token-ink);
+  --color-muted: var(--token-surface-subtle);
+  --color-muted-foreground: var(--token-muted);
+  --color-accent: var(--token-blush);
+  --color-accent-foreground: var(--token-ink);
+  --color-destructive: var(--token-error);
+  --color-destructive-foreground: #FFFFFF;
+  --color-border: var(--token-line);
+  --color-input: var(--token-line);
+  --color-ring: var(--token-forest);
+
+  /* Radii & Shadows */
+  --radius-card: 24px;
+  --radius-input: 14px;
+  --radius-chip: 9999px;
+  --radius-pill: 9999px;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-floating: var(--shadow-floating);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.625;
+    background-color: var(--token-cream);
+    color: var(--token-ink);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--token-cream);
+    color: var(--token-ink);
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  /* Unified focus ring on every interactive control */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [role="button"]:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--token-forest);
+    outline-offset: 2px;
+  }
+
+  /* Standardized Lucide stroke weight across the entire app */
+  svg.lucide {
+    stroke-width: 1.75;
+  }
+}
+
+/* Typography & Layout Design System Utilities */
+@layer components {
+  .container-lumora {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-lumora {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  .section-lumora {
+    padding-block: var(--section-py-mobile);
+  }
+
+  @media (min-width: 1024px) {
+    .section-lumora {
+      padding-block: var(--section-py-desktop);
+    }
+  }
+
+  .type-display {
+    font-family: var(--font-serif);
+    font-size: var(--text-display-size);
+    line-height: 1.0625;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--token-ink);
+  }
+
+  .type-h1 {
+    font-family: var(--font-serif);
+    font-size: var(--text-h1-size);
+    line-height: var(--text-h1-line);
+    font-weight: 500;
+    color: var(--token-ink);
+  }
+
+  .type-h2 {
+    font-family: var(--font-serif);
+    font-size: var(--text-h2-size);
+    line-height: var(--text-h2-line);
+    font-weight: 500;
+    color: var(--token-ink);
+  }
+
+  .type-h3 {
+    font-family: var(--font-serif);
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-line);
+    font-weight: 500;
+    color: var(--token-ink);
+  }
+
+  .type-h4 {
+    font-family: var(--font-serif);
+    font-size: var(--text-h4-size);
+    line-height: var(--text-h4-line);
+    font-weight: 600;
+    color: var(--token-ink);
+  }
+
+  .type-body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-line);
+    font-weight: 400;
+  }
+
+  .type-small {
+    font-family: var(--font-sans);
+    font-size: var(--text-small-size);
+    line-height: var(--text-small-line);
+  }
+
+  .type-caption {
+    font-family: var(--font-sans);
+    font-size: var(--text-caption-size);
+    line-height: var(--text-caption-line);
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-eyebrow);
+    color: var(--token-forest);
+  }
+
+  .prose-measure {
+    max-width: var(--measure-prose);
+  }
+
+  .hover-lift {
+    transition:
+      transform var(--duration-base) var(--ease-lumora),
+      box-shadow var(--duration-base) var(--ease-lumora),
+      border-color var(--duration-fast) var(--ease-lumora);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes lumora-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: lumora-fade-up var(--duration-base) var(--ease-lumora);
+}
+
+.animate-fade-up {
+  animation: lumora-fade-up var(--duration-base) var(--ease-lumora) both;
+}
+
+@keyframes lumora-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-lumora-float {
+  animation: lumora-float 4s ease-in-out infinite;
+}
+
+@keyframes lumora-marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-lumora-marquee {
+  display: flex;
+  width: max-content;
+  animation: lumora-marquee 30s linear infinite;
+}
+
+.animate-lumora-marquee:hover {
+  animation-play-state: paused;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--token-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--token-line);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--token-forest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hover-lift:hover {
+    transform: none !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+}

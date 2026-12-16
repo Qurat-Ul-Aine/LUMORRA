@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Lumora Unified Design System Tokens
+   Single source of truth for Storefront, Account, Checkout & Admin
+   ========================================================================== */
+
+:root {
+  /* Brand & Botanical Palette */
+  --token-forest: #214B40;
+  --token-forest-hover: #183A31;
+  --token-forest-active: #122B24;
+  --token-forest-soft: #EAF2EF;
+  --token-on-forest: #FFFFFF;
+
+  --token-sage: #8FA98A;
+  --token-sage-soft: #ECF2EA;
+  --token-blush: #EBC3C3;
+  --token-blush-hover: #E1B3B3;
+  --token-blush-soft: #F9EFEF;
+
+  /* Surfaces & Neutrals */
+  --token-cream: #F7F1EA;
+  --token-surface-subtle: #EFE8DE;
+  --token-surface-tint: #F4EFE8;
+  --token-white: #FFFFFF;
+  --token-ink: #1F2A25;
+  --token-muted: #6B746F;
+  --token-line: #E8E1D6;
+
+  /* Semantic Status Colors */
+  --token-success: #1F623E;
+  --token-success-soft: #EAF4EE;
+  --token-success-border: #C5DFCF;
+
+  --token-warning: #8C5310;
+  --token-warning-soft: #FBF2E4;
+  --token-warning-border: #EAD4B2;
+
+  --token-error: #A92B24;
+  --token-error-soft: #FBECEC;
+  --token-error-border: #ECC5C2;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --measure-prose: 65ch;
+
+  /* Type Scale */
+  --text-display-size: clamp(2.625rem, 5vw, 4rem);     /* 64px desktop */
+  --text-display-line: 4.25rem;                        /* 68px */
+  --text-h1-size: clamp(2.125rem, 3.8vw, 3rem);        /* 48px */
+  --text-h1-line: 1.08;
+  --text-h2-size: clamp(1.75rem, 2.8vw, 2.25rem);      /* 36px */
+  --text-h2-line: 1.16;
+  --text-h3-size: clamp(1.375rem, 2.2vw, 1.75rem);     /* 28px */
+  --text-h3-line: 1.22;
+  --text-h4-size: 1.375rem;                            /* 22px */
+  --text-h4-line: 1.28;
+  --text-body-size: 1rem;                              /* 16px */
+  --text-body-line: 1.625rem;                          /* 26px */
+  --text-small-size: 0.875rem;                         /* 14px */
+  --text-small-line: 1.25rem;                          /* 20px */
+  --text-caption-size: 0.75rem;                        /* 12px */
+  --text-caption-line: 1rem;                           /* 16px */
+  --tracking-eyebrow: 0.2em;
+
+  /* Spacing & Layout (4px base unit) */
+  --space-unit: 4px;
+  --container-max: 1280px;
+  --section-py-mobile: 48px;
+  --section-py-desktop: 80px;
+
+  /* Radii */
+  --radius-pill: 9999px;
+  --radius-card: 24px;
+  --radius-input: 14px;
+  --radius-chip: 9999px;
+
+  /* Strictly Two Soft Shadows */
+  --shadow-card: 0 10px 30px -10px rgba(31, 42, 37, 0.06), 0 2px 8px -2px rgba(31, 42, 37, 0.03);
+  --shadow-floating: 0 20px 44px -10px rgba(31, 42, 37, 0.14), 0 6px 16px -4px rgba(31, 42, 37, 0.06);
+
+  /* Motion */
+  --duration-fast: 200ms;
+  --duration-base: 260ms;
+  --ease-lumora: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Admin Workspace Dark Theme Overrides */
+.dark {
+  --token-cream: #111917;
+  --token-surface-subtle: #1F2B27;
+  --token-surface-tint: #182320;
+  --token-white: #18221F;
+  --token-ink: #F2EFEA;
+  --token-muted: #A4B0AA;
+  --token-line: #283732;
+  --token-forest-soft: #1B2E28;
+
+  --token-success: #5AC98A;
+  --token-success-soft: rgba(31, 98, 62, 0.24);
+  --token-success-border: rgba(90, 201, 138, 0.32);
+
+  --token-warning: #F2B566;
+  --token-warning-soft: rgba(140, 83, 16, 0.24);
+  --token-warning-border: rgba(242, 181, 102, 0.32);
+
+  --token-error: #F28B82;
+  --token-error-soft: rgba(169, 43, 36, 0.24);
+  --token-error-border: rgba(242, 139, 130, 0.32);
+
+  --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.35), 0 2px 8px -2px rgba(0, 0, 0, 0.22);
+  --shadow-floating: 0 22px 48px -10px rgba(0, 0, 0, 0.52), 0 8px 18px -4px rgba(0, 0, 0, 0.32);
+}
