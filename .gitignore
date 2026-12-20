@@ -1,8 +1,63 @@
-node_modules/
-build/
-dist/
-coverage/
-.DS_Store
-*.log
-.env*
+
+# ==========================================
+# LUMORA - ROOT GITIGNORE
+# ==========================================
+
+# Environment variables and private configuration
+.env
+.env.*
 !.env.example
+!.env.*.example
+
+# Dependencies
+node_modules/
+
+# Build and compiled output
+dist/
+build/
+coverage/
+.next/
+out/
+
+# Runtime logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Cache and temporary files
+.cache/
+.tmp/
+.temp/
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE settings
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Local databases and backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+
+# Private credentials and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Test reports
+playwright-report/
+test-results/
+
+# Local environment files
+.vercel/
